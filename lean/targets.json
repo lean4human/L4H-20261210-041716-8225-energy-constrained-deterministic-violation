@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041716-8225-energy-constrained-deterministic-violation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the binary prepare-and-measure scenario in which the devices may share entanglement. The conjecture asks whether, for every real energy budget $0<\\omega<1/2$, there is a behavior satisfying the same energy budget on both inputs, with\n$$\np(0\\mid 0)=1,\\qquad\nE_1=p(0\\mid 1)-p(1\\mid 1)<2(1-2\\omega)^2-1.\n$$\nThe right-hand side is the lower bound in Eq. (12) for separable devices with $p(0\\mid 0)=1$. The Lean target asks for finite-dimensional witnesses.",
+          "title": "D’Avino–Senno–Alimuddin–Acín conjecture on energy-constrained deterministic-input violations",
+          "value": "The existence of a strict violation with a certain input-zero outcome shows that violating the separable bound alone cannot certify randomness on input zero when the devices may share entanglement. This applies at every positive budget in the paper’s range."
+        },
+        "zh": {
+          "statement": "在允许制备端与测量端共享纠缠的二元制备与测量场景中，猜想询问对每个实数能量上界 $0<\\omega<1/2$，是否都存在一个行为，对两个输入满足同一个能量上界，并且\n$$\np(0\\mid 0)=1,\\qquad\nE_1=p(0\\mid 1)-p(1\\mid 1)<2(1-2\\omega)^2-1.\n$$\n右端是式 (12) 对满足 $p(0\\mid 0)=1$ 的可分离器件给出的下界。Lean 目标要求给出有限维见证。",
+          "title": "D’Avino、Senno、Alimuddin 与 Acín 的能量约束下确定性输入违例猜想",
+          "value": "严格违例可以与输入零的确定输出同时出现。因此，允许器件共享纠缠时，仅凭违反可分离下界无法认证输入零的随机性。这一结论覆盖论文范围内的每个正能量上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Raffaele D’Avino",
+          "Gabriel Senno",
+          "Mir Alimuddin",
+          "Antonio Acín"
+        ],
+        "locator": "§4.1, printed and PDF p. 6, last paragraph before §4.2, following Eq. (13). “We conjecture that this holds for all ω > 0.” The strict violation is of Eq. (12), with p(0|0) = 1.",
+        "path": "README.md",
+        "prior_credit": "D’Avino, Senno, Alimuddin and Acín pose the conjecture and give numerical evidence in §4.1, Fig. 5. TrureTuring’s D5.S3.QuantumBounds.EnergyConstrainedDeterministicViolation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the full energy quantifier with finite witnesses.",
+        "revision": "63736949c247fbf122acc898d280758f6e845d07",
+        "sha256": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc"
+      },
+      "state": "preparing",
+      "target_digest": "ccb906c99543f975b3a21c3dc2372633ac300e799deccdb9677a8d8adc64ae6c"
+    }
+  }
 }
