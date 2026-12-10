@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper admits zero as a model budget and asks for strict violation only for positive budgets. One half is outside §2.2.",
+      "clause": "energy-domain",
+      "conclusion": "Each admissible budget has an actual realization satisfying the deterministic outcome and strict inequality.",
+      "definitions": "The domain is the intersection of the positive budgets in the conjecture and the allowed interval in §2.2.",
+      "dependencies": "Section 2.2 sets the interval and common budget. Section 4.1 supplies the positive quantifier and the existence question.",
+      "hypotheses": "The two strict premises are 0 < ω and ω < 1/2. Both inputs share the budget and the same device model.",
+      "nonvacuity": "The domain contains budgets such as 1/4 and the registered upstream construction gives witnesses for every budget in it.",
+      "quantifiers": "Universal quantification is over real budgets. All finite systems and device data are existential and may depend on the budget.",
+      "scope_and_credit": "The authors allow unbounded dimension, including infinite-dimensional models in principle. Finite witnesses suffice for their existence claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either joint factor has dimension zero, the trace of the shared matrix is zero and the trace-one obligation fails.",
+      "clause": "shared-state",
+      "conclusion": "The state feeds both channels locally and supplies the preparation marginal through the trace over the measurement memory.",
+      "definitions": "The index type Fin dp × Fin dm gives the joint matrix space. Positive semidefiniteness and trace one define the density matrix.",
+      "dependencies": "Section 2.1 places σ_PM in the joint density space. Equation (2) applies the local channel to that same shared state.",
+      "hypotheses": "The model lets σ_PM be entangled. Its mathematical requirements are positivity and normalization on P ⊗ M.",
+      "nonvacuity": "The positive trace-one certificate at the fixed declaration uses dimensions dp = dm = 2 and thus a nonempty joint space.",
+      "quantifiers": "For each budget one shared state is chosen on the preparation system and measurement memory, common to both inputs.",
+      "scope_and_credit": "The paper authors specify the entanglement-allowed model. The registered theorem supplies a state within this model for each budget.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero in the ancillary quantifier gives a vacuous size-zero matrix condition. Every positive ancillary dimension is also covered.",
+      "clause": "local-cptp-maps",
+      "conclusion": "Applying a channel at the chosen input transforms the preparation subsystem while preserving the measurement memory in the Born rule.",
+      "definitions": "The matrix-map type is complex-linear. The amplification reindexes the tensor of the map and the identity onto joint matrix coordinates.",
+      "dependencies": "Target lines 5–27 define the matrix-map type, the identity amplification and complete positivity. The source local channel enters Eq. (2).",
+      "hypotheses": "Each channel preserves the trace of every complex input matrix and transforms every positive joint matrix into a positive joint matrix.",
+      "nonvacuity": "The fixed witness uses channels between two-dimensional systems and supplies complete positivity and all-matrix trace preservation.",
+      "quantifiers": "There is a single indexed channel family for both values of x. Complete positivity quantifies over all finite ancillary dimensions and all positive inputs.",
+      "scope_and_credit": "Section 2.1 permits quantum channels on the preparation system. The formal quantification supplies the finite-dimensional CPTP condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and identity effects are permitted. A deterministic outcome for the chosen input is compatible with a normalized POVM.",
+      "clause": "binary-povm",
+      "conclusion": "The same joint measurement produces both conditional distributions, as in the paper's scenario with a single binary measurement.",
+      "definitions": "The effect matrices act on Fin ds × Fin dm. The target uses positive semidefiniteness and the sum of the effects equal to the identity.",
+      "dependencies": "Section 2.1 and Eq. (2) place the effects on S ⊗ M. Target lines 37 and 46 specify their joint matrix space.",
+      "hypotheses": "Both effects must be positive semidefinite and sum to the joint identity. The type gives a binary outcome set.",
+      "nonvacuity": "The upstream state_measurement certificate supplies a valid binary POVM on a transmitted qubit together with a memory qubit.",
+      "quantifiers": "One measurement family is chosen and its two effects are indexed by b : Fin 2. It is shared by both choices of x.",
+      "scope_and_credit": "The single-measurement restriction belongs to the authors' minimal scenario. The upstream result verifies this restriction for its witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output remains a normalized positive state. Positive effects summing to the identity allow probabilities zero and one.",
+      "clause": "born-probability",
+      "conclusion": "This definition yields the conditional probabilities used for determinism at x = 0 and for the input-one correlator.",
+      "definitions": "The complex matrix trace of the effect times the amplified output is projected to its real part. The Born trace is real by positivity.",
+      "dependencies": "Equation (2) gives the joint Born rule. Target lines 10–22 implement the identity amplification on the measurement memory.",
+      "hypotheses": "The state, local CPTP channels and single joint POVM are the same witnesses used in the hypothesis clauses.",
+      "nonvacuity": "The fixed upstream probability calculation gives outcome zero with probability one at x = 0 and supplies both probabilities at x = 1.",
+      "quantifiers": "The probability function is defined for both binary outcomes b and both binary inputs x, with b as its first argument.",
+      "scope_and_credit": "The paper presents the trace over the joint output. Taking its real part in Lean represents the same physical probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows an excited eigenvalue equal to one, as in the paper, and excludes any second zero-energy direction.",
+      "clause": "hamiltonian-gap",
+      "conclusion": "On the orthogonal complement of g the energy is at least one, which makes the zero-energy ground state nondegenerate.",
+      "definitions": "The expression star g ⬝ᵥ g is the squared norm. Matrix.vecMulVec g (star g) is the ground-state projector for unit g.",
+      "dependencies": "Section 2.2 specifies E₀ = 0 and excited energies at least one. The order formulation gives those spectral conditions in finite dimension.",
+      "hypotheses": "The Hermitian matrix annihilates the unit vector and dominates the identity minus its rank-one projector in the positive semidefinite order.",
+      "nonvacuity": "The fixed witness uses H = diag(0,1) with its first coordinate vector as the unit ground vector.",
+      "quantifiers": "A single Hamiltonian on S and a single ground vector are chosen for the budget and are shared by both inputs.",
+      "scope_and_credit": "The authors supply the normalized gap model. The upstream ground_energy certificate instantiates it for the finite construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is weak, so equality with ω is allowed for each input. The strict inequalities on the domain of ω are separate.",
+      "clause": "common-energy-cap",
+      "conclusion": "Both resulting transmitted marginals have energy at most ω, under the common upper bound specified in §2.2.",
+      "definitions": "The partial trace in Target lines 29–32 sums the diagonal over the memory coordinate and leaves a matrix on P.",
+      "dependencies": "Equation (3) applies H to Λ_x(σ_P), with σ_P = Tr_M σ_PM. Section 2.2 identifies ω₀ and ω₁ and Eq. (4) uses the same ground vector.",
+      "hypotheses": "Each channel acts on the preparation marginal before multiplying by the transmitted-system Hamiltonian and taking the real trace.",
+      "nonvacuity": "The registered upstream energy equation gives equality with ω for each input, meeting both energy inequalities simultaneously.",
+      "quantifiers": "For the same ω, H and shared state, the energy inequality is required separately for every x : Fin 2.",
+      "scope_and_credit": "The paper constrains the transmitted marginal energy. The implementation realizes the original common-budget form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality is the extreme value one and requires no numerical approximation or tolerance.",
+      "clause": "deterministic-input-zero",
+      "conclusion": "The exact probability one makes the input-zero outcome certain. Binary normalization then gives p(1|0) = 0.",
+      "definitions": "The two zero arguments in davinoProbability designate the outcome first and the input second.",
+      "dependencies": "Equation (12) is stated under p(0|0) = 1 and gives E₀ = 1 in the paper's correlator notation.",
+      "hypotheses": "It is required alongside the common energy cap and the strict correlator bound in one existential witness.",
+      "nonvacuity": "The upstream probability certificate gives exactly p(0|0) = 1 for every budget covered by result.",
+      "quantifiers": "The equality is for the single event with output b = 0 and input x = 0, for the same witnesses as every other clause.",
+      "scope_and_credit": "The paper fixes the deterministic outcome before comparing to the separable threshold. Lean keeps that outcome and input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint would require E₁ < −1, outside the normalized correlator range. The lower endpoint is outside the positive conjecture.",
+      "clause": "strict-correlator-violation",
+      "conclusion": "Equation (12) gives the conditional separable lower bound 2(1−2ω)²−1. The Lean less-than sign expresses its strict violation.",
+      "definitions": "At input x = 1 the correlator subtracts the probability of outcome one from the probability of outcome zero.",
+      "dependencies": "Section 3 defines E_x. Section 4.1 Eq. (12) supplies the threshold and the conjecture paragraph asserts violations.",
+      "hypotheses": "The comparison is under the single shared budget and the deterministic input-zero condition, in the entanglement-allowed model.",
+      "nonvacuity": "The fixed theorem assembles both exact input-one probabilities and closes the strict bound for each permitted budget.",
+      "quantifiers": "The strict inequality is satisfied by the same witness used for input-zero determinism at each budget in the universal interval.",
+      "scope_and_credit": "The source authors pose and numerically support the conjecture. TrureTuring's fixed result proves the existential inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ccae6dd6f861ba3da00b714fc14d4e1cbafd55cb1b8eb65874e7aa0486931a2",
+  "repository": "lean4human/L4H-20261210-041716-8225-energy-constrained-deterministic-violation",
+  "reviewer_operation": "site-review-TqoqYUYwWMynYt3SrBDkNFQ2t_YtmOesewKTsYQwWpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete conjecture paragraph on printed and PDF p. 6, its antecedent and the deterministic inequality in Eqs. (12)–(13), then traced the budget, device model and correlator to §§2.1–2.2 and §3. The frozen README and Target cover the real budget quantifier, finite existential devices, state, CPTP maps, joint measurement, Born probabilities, Hamiltonian gap, energies on both inputs, exact determinism and strict violation. Finite witnesses suffice for the existence assertion in the paper's dimension-unbounded model.",
+  "source_digest": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc",
+  "target_id": "proposition"
+}
