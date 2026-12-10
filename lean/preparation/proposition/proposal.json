@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The conjecture asks whether, for every real energy budget $0<\\omega<1/2$, there is a behavior satisfying the same energy budget on both inputs, with",
+      "id": "energy-domain",
+      "lean_fragment": "  ∀ ω : ℝ, 0 < ω → ω < 1 / 2 →\n    ∃ (dp ds dm : ℕ) (shared : Matrix (Fin dp × Fin dm) (Fin dp × Fin dm) ℂ)\n      (channel : Fin 2 → DavinoMatrixMap (Fin dp) (Fin ds))\n      (ham : Matrix (Fin ds) (Fin ds) ℂ) (g : Fin ds → ℂ)\n      (effect : Fin 2 → Matrix (Fin ds × Fin dm) (Fin ds × Fin dm) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P,S,M$ be the preparation, transmitted and measurement-memory systems. The shared state $\\sigma_{PM}$ is positive semidefinite with trace one.",
+      "id": "shared-state",
+      "lean_fragment": "      shared.PosSemidef ∧ shared.trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each channel $\\Lambda_x$ for $x\\in\\{0,1\\}$ is a complex-linear map from matrices on $P$ to matrices on $S$, completely positive under every finite identity amplification and trace-preserving on every input matrix.",
+      "id": "local-cptp-maps",
+      "lean_fragment": "      (∀ x, davinoCompletelyPositive (channel x) ∧\n        ∀ rho, (channel x rho).trace = rho.trace) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single binary POVM on $S\\otimes M$ has positive semidefinite effects $\\Pi^0,\\Pi^1$ that sum to the identity.",
+      "id": "binary-povm",
+      "lean_fragment": "      (∀ b, (effect b).PosSemidef) ∧ effect 0 + effect 1 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(b\\mid x)=\\operatorname{Re}\\operatorname{Tr}\\bigl[\\Pi^b(\\Lambda_x\\otimes\\mathrm{id}_M)(\\sigma_{PM})\\bigr].",
+      "id": "born-probability",
+      "lean_fragment": "private noncomputable def davinoProbability {dp ds dm : ℕ}\n    (shared : Matrix (Fin dp × Fin dm) (Fin dp × Fin dm) ℂ)\n    (channel : Fin 2 → DavinoMatrixMap (Fin dp) (Fin ds))\n    (effect : Fin 2 → Matrix (Fin ds × Fin dm) (Fin ds × Fin dm) ℂ)\n    (b x : Fin 2) : ℝ :=\n  (Matrix.trace (effect b * davinoAmplify (C := Fin dm) (channel x) shared)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same Hermitian Hamiltonian $H$ on $S$ has a unit ground vector $g$ with $Hg=0$ and $H\\succeq I_S-|g\\rangle\\langle g|$, which gives a nondegenerate ground state and a spectral gap of at least one.",
+      "id": "hamiltonian-gap",
+      "lean_fragment": "      ham.IsHermitian ∧ star g ⬝ᵥ g = 1 ∧ ham *ᵥ g = 0 ∧\n      (ham - (1 - Matrix.vecMulVec g (star g))).PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Re}\\operatorname{Tr}\\bigl[H\\Lambda_x(\\operatorname{Tr}_M\\sigma_{PM})\\bigr]\\leq\\omega.",
+      "id": "common-energy-cap",
+      "lean_fragment": "      (∀ x, (Matrix.trace (ham * channel x (davinoPartialTrace shared))).re ≤ ω) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(0\\mid 0)=1,\\qquad\nE_1=p(0\\mid 1)-p(1\\mid 1)<2(1-2\\omega)^2-1.",
+      "id": "deterministic-input-zero",
+      "lean_fragment": "      davinoProbability shared channel effect 0 0 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_1=p(0\\mid 1)-p(1\\mid 1)<2(1-2\\omega)^2-1.",
+      "id": "strict-correlator-violation",
+      "lean_fragment": "      davinoProbability shared channel effect 0 1 - davinoProbability shared channel effect 1 1 <\n        2 * (1 - 2 * ω) ^ 2 - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63736949c247fbf122acc898d280758f6e845d07",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the existence question with finite-dimensional matrix witnesses and a strict bound on the input-one correlator. A realization at each budget suffices for the paper's question, where dimension is unrestricted.",
+      "credit": "Raffaele D’Avino, Gabriel Senno, Mir Alimuddin and Antonio Acín pose the conjecture and present numerical evidence in arXiv:2510.27559v3, §4.1 and Fig. 5. The fixed TrureTuring declaration gives the later formal proof.",
+      "motivation": "A violation of the separable bound can fail to certify a random outcome on input zero when the devices may share entanglement. The conjecture asks whether this can happen at every admissible positive energy budget.",
+      "statement": "Consider the binary prepare-and-measure scenario in which the devices may share entanglement. The conjecture asks whether, for every real energy budget $0<\\omega<1/2$, there is a behavior satisfying the same energy budget on both inputs, with\n$$\np(0\\mid 0)=1,\\qquad\nE_1=p(0\\mid 1)-p(1\\mid 1)<2(1-2\\omega)^2-1.\n$$\nThe right-hand side is the lower bound in Eq. (12) for separable devices with $p(0\\mid 0)=1$. The Lean target asks for finite-dimensional witnesses.",
+      "title": "D’Avino–Senno–Alimuddin–Acín conjecture on energy-constrained deterministic-input violations"
+    },
+    "zh": {
+      "contribution": "Lean 目标以有限维矩阵给出存在性陈述，要求输入零的输出确定，同时输入一的关联量严格低于可分离下界。各能量上界下的有限维见证足以回答论文中的存在性问题。",
+      "credit": "Raffaele D’Avino、Gabriel Senno、Mir Alimuddin 与 Antonio Acín 在 arXiv:2510.27559v3 第 4.1 节提出猜想，并在图 5 给出数值证据。固定提交中的 TrureTuring 声明给出了正式证明。",
+      "motivation": "允许器件共享纠缠时，即使观察到对可分离下界的严格违例，输入零的输出仍可能完全确定。猜想询问这一现象是否出现在每个允许的正能量上界。",
+      "statement": "在允许制备端与测量端共享纠缠的二元制备与测量场景中，猜想询问对每个实数能量上界 $0<\\omega<1/2$，是否都存在一个行为，对两个输入满足同一个能量上界，并且\n$$\np(0\\mid 0)=1,\\qquad\nE_1=p(0\\mid 1)-p(1\\mid 1)<2(1-2\\omega)^2-1.\n$$\n右端是式 (12) 对满足 $p(0\\mid 0)=1$ 的可分离器件给出的下界。Lean 目标要求给出有限维见证。",
+      "title": "D’Avino、Senno、Alimuddin 与 Acín 的能量约束下确定性输入违例猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041716-8225-energy-constrained-deterministic-violation",
+  "review_scope": {
+    "boundary_cases": "The question excludes zero by positivity and one half by §2.2. The energy cap itself is weak and can be attained. At one half, the strict conclusion would require a correlator less than −1.",
+    "correspondence": {
+      "conclusion": "Within one witness at each budget, p(0|0) equals one and the input-one correlator is strictly below 2(1−2ω)²−1, the lower bound of Eq. (12) under that deterministic condition for separable devices.",
+      "correspondence": "The first three existential dimensions index P, S and M. The target's local-channel amplification, partial trace over M, real Born trace and positive matrix order implement the source model. The last two conjuncts have the source's equality and strict inequality.",
+      "definitions": "Section 2.1 and Eq. (2) define the shared density matrix, local channels and joint binary Born measurement. Section 2.2 Eqs. (3)–(4) define the energy and gap. Section 3 defines the correlators.",
+      "hypotheses": "The admissible real budget lies strictly between zero and one half. The witness has a shared normalized positive state, two local CPTP maps, a common Hermitian Hamiltonian with a unit ground vector and normalized gap, and a joint binary POVM. Both inputs meet the same energy cap.",
+      "reviewer": "site-review-TqoqYUYwWMynYt3SrBDkNFQ2t_YtmOesewKTsYQwWpQ",
+      "scope": "The target covers every admissible positive budget with finite witnesses. The source allows dimension-unbounded witnesses. Equation (13) poses a separate quantitative optimization over deterministic-input behaviors.",
+      "source_statement": "The source is arXiv:2510.27559v3, printed and PDF p. 6, §4.1, final paragraph before §4.2. It asks whether the behaviors preceding the conjecture exist for every positive budget in §2.2."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own finite identity amplification, complete positivity, partial trace and Born probability. The source model and numerical bound come from §§2.1–2.2 and §4.1. The solution cites the fixed TrureTuring theorem.",
+    "domains": "The budget is real, matrix entries are complex, dimensions are finite natural numbers, and input and outcome range over Fin 2. Trace one and a unit ground vector force the witness systems to be nonempty.",
+    "nonvacuity": "The interval is nonempty, for example at ω = 1/4. The fixed result supplies dimensions 2, 2, 2, both energy inequalities, the exact deterministic probability and strict violation for each ω in the interval.",
+    "preparer": "site-publication-63736949c247fbf122acc898d280758f6e845d07",
+    "reviewer": "site-review-TqoqYUYwWMynYt3SrBDkNFQ2t_YtmOesewKTsYQwWpQ",
+    "source_sha256": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc",
+    "target_digest": "ccb906c99543f975b3a21c3dc2372633ac300e799deccdb9677a8d8adc64ae6c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Raffaele D’Avino",
+      "Gabriel Senno",
+      "Mir Alimuddin",
+      "Antonio Acín"
+    ],
+    "locator": "§4.1, printed and PDF p. 6, last paragraph before §4.2, following Eq. (13). “We conjecture that this holds for all ω > 0.” The strict violation is of Eq. (12), with p(0|0) = 1.",
+    "path": "README.md",
+    "prior_credit": "D’Avino, Senno, Alimuddin and Acín pose the conjecture and give numerical evidence in §4.1, Fig. 5. TrureTuring’s D5.S3.QuantumBounds.EnergyConstrainedDeterministicViolation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the full energy quantifier with finite witnesses.",
+    "revision": "63736949c247fbf122acc898d280758f6e845d07",
+    "sha256": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc"
+  },
+  "source_digest": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc",
+  "sources": {
+    "README.md": {
+      "sha256": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix\n\nprivate abbrev DavinoMatrixMap (A B : Type) :=\n  Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ\n\n/-- Tensoring a channel with the identity on the memory.\n    Adapted from Alex Meiburg's Physlib MatrixMap.kron (Apache-2.0). -/\nprivate noncomputable def davinoAmplify {A B C : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [DecidableEq C]\n    (channel : DavinoMatrixMap A B) : DavinoMatrixMap (A × C) (B × C) :=\n  let inputBasis := Matrix.stdBasis ℂ A A\n  let outputBasis := Matrix.stdBasis ℂ B B\n  let memoryBasis := Matrix.stdBasis ℂ C C\n  let coefficients := LinearMap.toMatrix\n    (Module.Basis.tensorProduct inputBasis memoryBasis) (Module.Basis.tensorProduct outputBasis memoryBasis)\n    (TensorProduct.map channel (LinearMap.id : DavinoMatrixMap C C))\n  let entries := Matrix.reindex\n    (Equiv.prodProdProdComm B B C C) (Equiv.prodProdProdComm A A C C) coefficients\n  Matrix.toLin (Matrix.stdBasis ℂ (A × C) (A × C))\n    (Matrix.stdBasis ℂ (B × C) (B × C)) entries\n\nprivate def davinoCompletelyPositive {dp ds : ℕ}\n    (channel : DavinoMatrixMap (Fin dp) (Fin ds)) : Prop :=\n  ∀ (n : ℕ) ⦃joint : Matrix (Fin dp × Fin n) (Fin dp × Fin n) ℂ⦄,\n    joint.PosSemidef → (davinoAmplify (C := Fin n) channel joint).PosSemidef\n\nprivate noncomputable def davinoPartialTrace {dp dm : ℕ}\n    (shared : Matrix (Fin dp × Fin dm) (Fin dp × Fin dm) ℂ) :\n    Matrix (Fin dp) (Fin dp) ℂ :=\n  fun i j => ∑ k : Fin dm, shared (i, k) (j, k)\n\nprivate noncomputable def davinoProbability {dp ds dm : ℕ}\n    (shared : Matrix (Fin dp × Fin dm) (Fin dp × Fin dm) ℂ)\n    (channel : Fin 2 → DavinoMatrixMap (Fin dp) (Fin ds))\n    (effect : Fin 2 → Matrix (Fin ds × Fin dm) (Fin ds × Fin dm) ℂ)\n    (b x : Fin 2) : ℝ :=\n  (Matrix.trace (effect b * davinoAmplify (C := Fin dm) (channel x) shared)).re\n\ndef wishpool_target_prop : Prop :=\n  ∀ ω : ℝ, 0 < ω → ω < 1 / 2 →\n    ∃ (dp ds dm : ℕ) (shared : Matrix (Fin dp × Fin dm) (Fin dp × Fin dm) ℂ)\n      (channel : Fin 2 → DavinoMatrixMap (Fin dp) (Fin ds))\n      (ham : Matrix (Fin ds) (Fin ds) ℂ) (g : Fin ds → ℂ)\n      (effect : Fin 2 → Matrix (Fin ds × Fin dm) (Fin ds × Fin dm) ℂ),\n      shared.PosSemidef ∧ shared.trace = 1 ∧\n      (∀ x, davinoCompletelyPositive (channel x) ∧\n        ∀ rho, (channel x rho).trace = rho.trace) ∧\n      ham.IsHermitian ∧ star g ⬝ᵥ g = 1 ∧ ham *ᵥ g = 0 ∧\n      (ham - (1 - Matrix.vecMulVec g (star g))).PosSemidef ∧\n      (∀ b, (effect b).PosSemidef) ∧ effect 0 + effect 1 = 1 ∧\n      (∀ x, (Matrix.trace (ham * channel x (davinoPartialTrace shared))).re ≤ ω) ∧\n      davinoProbability shared channel effect 0 0 = 1 ∧\n      davinoProbability shared channel effect 0 1 - davinoProbability shared channel effect 1 1 <\n        2 * (1 - 2 * ω) ^ 2 - 1\n",
+    "state": "preparing",
+    "target_digest": "ccb906c99543f975b3a21c3dc2372633ac300e799deccdb9677a8d8adc64ae6c"
+  },
+  "target_id": "proposition"
+}
