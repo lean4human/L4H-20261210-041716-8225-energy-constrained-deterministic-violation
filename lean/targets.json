@@ -24,6 +24,30 @@
           "value": "严格违例可以与输入零的确定输出同时出现。因此，允许器件共享纠缠时，仅凭违反可分离下界无法认证输入零的随机性。这一结论覆盖论文范围内的每个正能量上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The question excludes zero by positivity and one half by §2.2. The energy cap itself is weak and can be attained. At one half, the strict conclusion would require a correlator less than −1.",
+        "correspondence": {
+          "conclusion": "Within one witness at each budget, p(0|0) equals one and the input-one correlator is strictly below 2(1−2ω)²−1, the lower bound of Eq. (12) under that deterministic condition for separable devices.",
+          "correspondence": "The first three existential dimensions index P, S and M. The target's local-channel amplification, partial trace over M, real Born trace and positive matrix order implement the source model. The last two conjuncts have the source's equality and strict inequality.",
+          "definitions": "Section 2.1 and Eq. (2) define the shared density matrix, local channels and joint binary Born measurement. Section 2.2 Eqs. (3)–(4) define the energy and gap. Section 3 defines the correlators.",
+          "hypotheses": "The admissible real budget lies strictly between zero and one half. The witness has a shared normalized positive state, two local CPTP maps, a common Hermitian Hamiltonian with a unit ground vector and normalized gap, and a joint binary POVM. Both inputs meet the same energy cap.",
+          "reviewer": "site-review-TqoqYUYwWMynYt3SrBDkNFQ2t_YtmOesewKTsYQwWpQ",
+          "scope": "The target covers every admissible positive budget with finite witnesses. The source allows dimension-unbounded witnesses. Equation (13) poses a separate quantitative optimization over deterministic-input behaviors.",
+          "source_statement": "The source is arXiv:2510.27559v3, printed and PDF p. 6, §4.1, final paragraph before §4.2. It asks whether the behaviors preceding the conjecture exist for every positive budget in §2.2."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own finite identity amplification, complete positivity, partial trace and Born probability. The source model and numerical bound come from §§2.1–2.2 and §4.1. The solution cites the fixed TrureTuring theorem.",
+        "domains": "The budget is real, matrix entries are complex, dimensions are finite natural numbers, and input and outcome range over Fin 2. Trace one and a unit ground vector force the witness systems to be nonempty.",
+        "evidence": {
+          "audit_sha256": "fa1465ef7fbce461fe347ea2d7e87bf41cd6c64dc93df86913e64c537fbf807a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ccae6dd6f861ba3da00b714fc14d4e1cbafd55cb1b8eb65874e7aa0486931a2"
+        },
+        "nonvacuity": "The interval is nonempty, for example at ω = 1/4. The fixed result supplies dimensions 2, 2, 2, both energy inequalities, the exact deterministic probability and strict violation for each ω in the interval.",
+        "preparer": "site-publication-63736949c247fbf122acc898d280758f6e845d07",
+        "reviewer": "site-review-TqoqYUYwWMynYt3SrBDkNFQ2t_YtmOesewKTsYQwWpQ",
+        "source_sha256": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc",
+        "target_digest": "ccb906c99543f975b3a21c3dc2372633ac300e799deccdb9677a8d8adc64ae6c"
+      },
       "source": {
         "authors": [
           "Raffaele D’Avino",
@@ -37,7 +61,7 @@
         "revision": "63736949c247fbf122acc898d280758f6e845d07",
         "sha256": "8315fb397b8dc5aa566192fc24092532cf59c1a2b6115805a26b19091d73f6dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ccb906c99543f975b3a21c3dc2372633ac300e799deccdb9677a8d8adc64ae6c"
     }
   }
